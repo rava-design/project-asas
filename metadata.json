@@ -1,0 +1,8 @@
+{
+  "name": "EduLab Interactive",
+  "description": "Laboratorium virtual interaktif untuk siswa SMA Kelas X: Biologi, Fisika, Kimia, Informatika, dan Matematika.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

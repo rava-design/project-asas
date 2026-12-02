@@ -345,12 +345,12 @@ function renderHomeView(container) {
     <div class="page-container animate-enter">
       <section class="card hero-grid">
         <div>
-          <p class="hero-kicker">EduLab Interactive · Laboratorium Virtual SMA Kelas X</p>
-          <h1 class="hero-title">Eksplorasi Sains dan Matematika Melalui Simulasi Nyata</h1>
+          <p class="hero-kicker">DIGIQUEST · Digital Exploration, Learning &amp; Challenge</p>
+          <h1 class="hero-title">Eksplorasi Sains dan Matematika Bersama DIGIQUEST</h1>
           <p class="hero-desc">
-            EduLab Interactive membantu siswa SMA Kelas X memahami konsep Biologi, Fisika, Kimia,
-            Informatika, dan Matematika secara visual dengan memanipulasi variabel, mengamati
-            grafik perubahan waktu nyata, serta menguji pemahaman melalui kuis konseptual.
+            DIGIQUEST adalah platform pembelajaran digital interaktif untuk siswa SMA Kelas X yang
+            menggabungkan edukasi, eksplorasi visual Biologi, Fisika, Kimia, Informatika, dan
+            Matematika melalui simulasi waktu nyata serta tantangan gamifikasi.
           </p>
 
           <div class="hero-actions">
@@ -502,7 +502,7 @@ function renderHomeView(container) {
         return `
           <section class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-color:var(--cyan-border);background:linear-gradient(135deg, var(--bg-surface) 0%, var(--cyan-soft) 100%);">
             <div style="max-width:68ch;">
-              <p class="section-kicker" style="color:var(--cyan-text);">Game Center Terintegrasi · ${GAME_CATALOG.length} Permainan Edukasi</p>
+              <p class="section-kicker" style="color:var(--cyan-text);">Game Center DIGIQUEST · ${GAME_CATALOG.length} Tantangan Edukasi</p>
               <h2 class="section-title" style="margin-top:4px;">Uji Pemahaman di Game Center Seluruh Mata Pelajaran</h2>
               <p style="margin-top:6px;font-size:13.5px;line-height:1.6;color:var(--text-secondary);">
                 Setiap mata pelajaran memiliki 3 game dengan mekanisme interaktif unik (klasifikasi drag-and-drop, detektif forensik, arena balap kinematika, duel periodik IUPAC, pembangun parabola, hingga rakit arsitektur komputer) pada level Easy, Medium, dan Hard.
@@ -764,9 +764,9 @@ function mountShell() {
             ${iconHtml('Menu', 20)}
           </button>
 
-          <button type="button" id="brand-home-btn" class="brand-btn" style="display:inline-flex;align-items:center;gap:10px;">
-            <img src="/assets/edulab-mark.svg" alt="" width="24" height="24" style="border-radius:6px;flex-shrink:0;" />
-            <span>EduLab Interactive</span>
+          <button type="button" id="brand-home-btn" class="brand-btn" style="display:inline-flex;align-items:center;gap:10px;" aria-label="Beranda DIGIQUEST">
+            <img src="/assets/digiquest-mark.svg" alt="" width="26" height="26" style="border-radius:7px;flex-shrink:0;" />
+            <span>DIGI<span class="brand-wordmark-accent">QUEST</span></span>
           </button>
         </div>
 
@@ -798,7 +798,7 @@ function mountShell() {
         <div class="mobile-drawer-backdrop" id="mobile-drawer-backdrop" aria-hidden="true"></div>
         <aside class="mobile-drawer-panel" aria-label="Navigasi mobile">
           <div class="mobile-drawer-head">
-            <span>Navigasi EduLab</span>
+            <span>Navigasi DIGIQUEST</span>
             <button
               type="button"
               id="mobile-drawer-close"
@@ -820,8 +820,8 @@ function mountShell() {
 
         <footer class="site-footer">
           <div class="site-footer-inner">
-            <p>EduLab Interactive · Platform Laboratorium Virtual SMA Kelas X</p>
-            <p>Biologi · Fisika · Kimia · Informatika · Matematika</p>
+            <p>DIGIQUEST · Interactive Digital Learning Platform (SMA Kelas X)</p>
+            <p>Digital Exploration, Learning &amp; Challenge · Biologi · Fisika · Kimia · Informatika · Matematika</p>
           </div>
         </footer>
       </div>

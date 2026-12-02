@@ -996,9 +996,9 @@ export function renderGamificationDashboardHtml() {
       <section class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
           <div>
-            <h2 style="font-size:17px;font-weight:700;">Profil Kemajuan, Level &amp; Pencapaian</h2>
+            <h2 style="font-size:17px;font-weight:700;">Profil Kemajuan, Level &amp; Pencapaian DIGIQUEST</h2>
             <p style="margin-top:2px;font-size:12.5px;color:var(--text-muted);">
-              Kumpulkan XP dengan menyelesaikan modul materi, latihan, kuis konseptual, dan seluruh 15 game di Game Center EduLab.
+              Kumpulkan XP dengan menyelesaikan modul materi, latihan, kuis konseptual, dan seluruh 15 game di Game Center DIGIQUEST.
             </p>
           </div>
           <span class="font-mono tabular-nums" style="font-size:13px;font-weight:700;color:var(--cyan-text);">

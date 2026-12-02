@@ -151,7 +151,7 @@ export function mountSubjectGameArena(hostEl, { subjectId, accentActiveClass = '
 }
 
 /**
- * Halaman Utama GAME CENTER EduLab Interactive (15 Game dari 5 Mata Pelajaran)
+ * Halaman Utama GAME CENTER DIGIQUEST (15 Game dari 5 Mata Pelajaran)
  */
 export function renderGameCenterView(rootEl, ctx) {
   let subjectFilter = 'all';
@@ -416,8 +416,8 @@ export function renderGameCenterView(rootEl, ctx) {
               ${iconHtml('Gamepad2', 24)}
             </div>
             <div>
-              <p class="section-kicker" style="color:var(--cyan-text);">Arena Pembelajaran Interaktif</p>
-              <h1 class="lab-title">Game Center EduLab Interactive</h1>
+              <p class="section-kicker" style="color:var(--cyan-text);">DIGIQUEST · Digital Exploration, Learning &amp; Challenge</p>
+              <h1 class="lab-title">Game Center DIGIQUEST</h1>
               <p class="lab-intro">
                 Pilih 15 game edukasi dengan mekanisme berbeda untuk menguji pemahaman Biologi, Fisika, Kimia, Matematika, dan Informatika pada tingkat Easy, Medium, dan Hard.
               </p>

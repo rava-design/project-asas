@@ -37,7 +37,7 @@ export const COMPUTER_NUMERAL_USES = [
   },
   {
     title: 'Kode Warna Layar (RGB Heksadesimal)',
-    example: 'Biru EduLab #2563EB → R: 37, G: 99, B: 235',
+    example: 'Biru DIGIQUEST #2563EB → R: 37, G: 99, B: 235',
     detail: 'Dua digit hex mewakili intensitas 0–255 (8 bit) untuk kanal warna Merah, Hijau, dan Biru pada piksel monitor.',
   },
   {
@@ -460,7 +460,7 @@ export const COMPUTER_SYSTEM_COMPONENTS = [
     iposStage: 'Pengendali Instruksi',
     shortDesc: 'Kumpulan program dan instruksi digital yang mengatur cara kerja hardware.',
     detail: 'Terdiri atas Sistem Operasi (mengelola memori, CPU, dan berkas) serta Perangkat Lunak Aplikasi (membantu tugas spesifik pengguna). Tanpa software, perangkat keras tidak dapat bekerja.',
-    examples: 'Windows, Linux, macOS, Android, peramban web, pengolah kata, dan EduLab Interactive.',
+    examples: 'Windows, Linux, macOS, Android, peramban web, pengolah kata, dan DIGIQUEST.',
   },
   {
     id: 'brainware',

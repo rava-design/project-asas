@@ -216,8 +216,8 @@ export const ACHIEVEMENTS = [
   },
   {
     id: 'game_center_allstar',
-    title: 'EduLab All-Star',
-    description: 'Memainkan minimal 1 game pada masing-masing dari 5 mata pelajaran EduLab Interactive.',
+    title: 'DIGIQUEST All-Star',
+    description: 'Memainkan minimal 1 game pada masing-masing dari 5 mata pelajaran DIGIQUEST.',
     xpReward: 120,
     category: 'Game Center',
   },
@@ -355,7 +355,7 @@ export function computeLevelInfo(xp) {
     'Insinyur Logika',
     'Arsitek Sistem',
     'Ilmuwan Muda',
-    'Pakar EduLab',
+    'Pakar DIGIQUEST',
   ];
   const title = titles[Math.min(titles.length - 1, level - 1)];
 
@@ -470,7 +470,7 @@ function checkAutoAchievements(state, toasts) {
     next = unlockAchievementIfNeeded(next, 'parabola_wizard', toasts);
   }
 
-  // EduLab All-Star: minimal 1 game di seluruh 5 mata pelajaran
+  // DIGIQUEST All-Star: minimal 1 game di seluruh 5 mata pelajaran
   const summary = getGameCenterSummary(next);
   if (summary.subjectsCovered >= 5) {
     next = unlockAchievementIfNeeded(next, 'game_center_allstar', toasts);

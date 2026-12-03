@@ -1,11 +1,111 @@
 const GAMIFICATION_STORAGE_KEY = 'edulab_gamification_v1';
 
+export const GAME_CATEGORIES = ['Puzzle', 'Arcade', 'Memory', 'Strategy', 'Adventure', 'Science'];
+
 export const GAME_CATALOG = [
+  // CREATIVE MINI GAMES COLLECTION (8 Game Baru)
+  {
+    id: 'word_quest',
+    subjectId: 'multimapel',
+    subjectName: 'Sains & Teka Kata',
+    category: 'Puzzle',
+    isCreative: true,
+    thumbKey: 'word_quest',
+    title: 'Word Quest',
+    mechanic: 'Tebak Kata Rahasia Ala Wordle',
+    topic: 'Kosakata Biologi, Fisika, Kimia, Matematika & Informatika',
+    description: 'Tebak kata ilmiah rahasia dalam batas kesempatan menggunakan petunjuk warna hijau, kuning, dan abu-abu untuk membangun streak.',
+  },
+  {
+    id: 'block_puzzle',
+    subjectId: 'mathematics',
+    subjectName: 'Matematika',
+    category: 'Puzzle',
+    isCreative: true,
+    thumbKey: 'block_puzzle',
+    title: 'Block Puzzle',
+    mechanic: 'Susun Blok Spasial Drag-Drop & Tap',
+    topic: 'Geometri Spasial, Luas Area & Strategi Penuh Baris/Kolom',
+    description: 'Susun berbagai bentuk blok ke papan permainan untuk mengisi dan menghancurkan baris atau kolom penuh demi meraih high score.',
+  },
+  {
+    id: 'memory_cards',
+    subjectId: 'multimapel',
+    subjectName: 'Lintas Mapel',
+    category: 'Memory',
+    isCreative: true,
+    thumbKey: 'memory_cards',
+    title: 'Memory Cards',
+    mechanic: 'Cocokkan Kartu Pasangan 3D',
+    topic: 'Istilah-Definisi, Unsur Kimia, Organisme & Rumus',
+    description: 'Buka dua kartu untuk mencocokkan pasangan istilah ilmiah, simbol unsur, klasifikasi fungi, serta rumus sebelum waktu habis.',
+  },
+  {
+    id: 'number_rush',
+    subjectId: 'mathematics',
+    subjectName: 'Matematika',
+    category: 'Arcade',
+    isCreative: true,
+    thumbKey: 'number_rush',
+    title: 'Number Rush',
+    mechanic: 'Arkade Hitung Cepat & Kombo',
+    topic: 'Aritmetika, Persamaan Kuadrat, Pola Bilangan & Logika',
+    description: 'Pecahkan soal matematika berkecepatan tinggi dengan numpad interaktif dan raih combo multiplier sebelum nyawa atau waktu habis.',
+  },
+  {
+    id: 'periodic_challenge',
+    subjectId: 'chemistry',
+    subjectName: 'Kimia',
+    category: 'Science',
+    isCreative: true,
+    thumbKey: 'periodic_challenge',
+    title: 'Periodic Table Challenge',
+    mechanic: 'Tebak Posisi & Klasifikasi Unsur',
+    topic: '118 Unsur IUPAC, Golongan, Periode & Kategori Unsur',
+    description: 'Taklukkan dua mode tantangan: lacak posisi unsur di tabel periodik dan klasifikasikan unsur ke kelompok kimianya.',
+  },
+  {
+    id: 'logic_circuit',
+    subjectId: 'informatics',
+    subjectName: 'Informatika',
+    category: 'Puzzle',
+    isCreative: true,
+    thumbKey: 'logic_circuit',
+    title: 'Logic Circuit',
+    mechanic: 'Rakit Jalur INPUT → PROCESS → OUTPUT',
+    topic: 'Logika Komputasi, Gerbang Logika & Alur Sistem Digital',
+    description: 'Susun blok Input, Process, dan Output pada papan sirkuit lalu uji aliran sinyalnya agar sistem berjalan tanpa galat.',
+  },
+  {
+    id: 'science_battle',
+    subjectId: 'multimapel',
+    subjectName: 'Strategi Sains',
+    category: 'Strategy',
+    isCreative: true,
+    thumbKey: 'science_battle',
+    title: 'Science Card Battle',
+    mechanic: 'Duel Kartu Strategi Melawan AI',
+    topic: 'Atribut Unsur, Fungi, Konsep Fisika & Rumus Matematika',
+    description: 'Bangun taktik memilih kartu sains sesuai kondisi arena untuk mengalahkan kartu lawan AI dalam pertarungan beronde.',
+  },
+  {
+    id: 'escape_lab',
+    subjectId: 'multimapel',
+    subjectName: 'Laboratorium Virtual',
+    category: 'Adventure',
+    isCreative: true,
+    thumbKey: 'escape_lab',
+    title: 'Escape the Lab',
+    mechanic: 'Petualangan Teka-Teki 4 Ruangan',
+    topic: 'Kolaborasi Biologi, Fisika, Kimia & Matematika',
+    description: 'Jelajahi laboratorium terkunci, periksa petunjuk ruangan, dan pecahkan kode ilmiah untuk membuka pintu menuju kebebasan.',
+  },
   // BIOLOGI — FUNGI
   {
     id: 'bio_classification',
     subjectId: 'biology',
     subjectName: 'Biologi',
+    category: 'Science',
     title: 'Fungi Classification Challenge',
     mechanic: 'Sortir Taksonomi & Drag-Drop',
     topic: 'Divisi Zygomycota, Ascomycota, Basidiomycota & Deuteromycota',
@@ -15,6 +115,7 @@ export const GAME_CATALOG = [
     id: 'bio_detective',
     subjectId: 'biology',
     subjectName: 'Biologi',
+    category: 'Adventure',
     title: 'Mushroom Detective',
     mechanic: 'Investigasi Petunjuk Bertahap',
     topic: 'Identifikasi Spesies & Peran Ekologi Jamur',
@@ -24,6 +125,7 @@ export const GAME_CATALOG = [
     id: 'bio_lifecycle',
     subjectId: 'biology',
     subjectName: 'Biologi',
+    category: 'Puzzle',
     title: 'Fungi Life Cycle Puzzle',
     mechanic: 'Susun Siklus & Cocokkan Ploidi',
     topic: 'Reproduksi Seksual & Aseksual (n, n+n, 2n)',
@@ -34,6 +136,7 @@ export const GAME_CATALOG = [
     id: 'phy_racing',
     subjectId: 'physics',
     subjectName: 'Fisika',
+    category: 'Arcade',
     title: 'Motion Racing',
     mechanic: 'Simulasi Lintasan Target Real-Time',
     topic: 'GLB & GLBB (v₀, a, s, t)',
@@ -43,6 +146,7 @@ export const GAME_CATALOG = [
     id: 'phy_simulator',
     subjectId: 'physics',
     subjectName: 'Fisika',
+    category: 'Science',
     title: 'Physics Simulator Challenge',
     mechanic: 'Kalibrasi Variabel Kinematika',
     topic: 'Persamaan GLBB & Pengereman',
@@ -52,6 +156,7 @@ export const GAME_CATALOG = [
     id: 'phy_graph',
     subjectId: 'physics',
     subjectName: 'Fisika',
+    category: 'Puzzle',
     title: 'Graph Detective',
     mechanic: 'Analisis Grafik s-t & v-t',
     topic: 'Gradien Percepatan & Luas Kurva Perpindahan',
@@ -62,6 +167,7 @@ export const GAME_CATALOG = [
     id: 'chem_periodic',
     subjectId: 'chemistry',
     subjectName: 'Kimia',
+    category: 'Science',
     title: 'Periodic Table Master',
     mechanic: 'Berburu Unsur di Peta Periodik',
     topic: 'Golongan, Periode, Blok & Konfigurasi Elektron',
@@ -71,6 +177,7 @@ export const GAME_CATALOG = [
     id: 'chem_battle',
     subjectId: 'chemistry',
     subjectName: 'Kimia',
+    category: 'Strategy',
     title: 'Atomic Battle',
     mechanic: 'Duel Kartu Sifat Keperiodikan',
     topic: 'Jari-jari Atom, Energi Ionisasi & Keelektronegatifan',
@@ -80,6 +187,7 @@ export const GAME_CATALOG = [
     id: 'chem_bonding',
     subjectId: 'chemistry',
     subjectName: 'Kimia',
+    category: 'Puzzle',
     title: 'Bonding Puzzle',
     mechanic: 'Perakitan Elektron Valensi Interaktif',
     topic: 'Ikatan Ionik & Ikatan Kovalen (Oktet/Duplet)',
@@ -90,6 +198,7 @@ export const GAME_CATALOG = [
     id: 'math_quest',
     subjectId: 'mathematics',
     subjectName: 'Matematika',
+    category: 'Science',
     title: 'Quadratic Quest',
     mechanic: 'Eksplorasi Aljabar & Diskriminan',
     topic: 'Diskriminan (D), Titik Puncak & Rumus Vieta',
@@ -99,6 +208,7 @@ export const GAME_CATALOG = [
     id: 'math_parabola',
     subjectId: 'mathematics',
     subjectName: 'Matematika',
+    category: 'Puzzle',
     title: 'Parabola Builder',
     mechanic: 'Pencocokan Kurva Kanvas Langsung',
     topic: 'Pengaruh Koefisien a, b, c pada y = ax² + bx + c',
@@ -108,6 +218,7 @@ export const GAME_CATALOG = [
     id: 'math_roots',
     subjectId: 'mathematics',
     subjectName: 'Matematika',
+    category: 'Arcade',
     title: 'Root Hunter',
     mechanic: 'Bidikan Koordinat Akar Sumbu-X',
     topic: 'Akar Real & Kedudukan Parabola terhadap Sumbu-X',
@@ -118,6 +229,7 @@ export const GAME_CATALOG = [
     id: 'conversion',
     subjectId: 'informatics',
     subjectName: 'Informatika',
+    category: 'Arcade',
     title: 'Binary Conversion Challenge',
     mechanic: 'Tantangan Konversi Berbatas Waktu',
     topic: 'Desimal (10), Biner (2), Oktal (8) & Heksadesimal (16)',
@@ -127,6 +239,7 @@ export const GAME_CATALOG = [
     id: 'battle',
     subjectId: 'informatics',
     subjectName: 'Informatika',
+    category: 'Arcade',
     title: 'Binary Operation Battle',
     mechanic: 'Arena Aritmatika Biner Berlevel',
     topic: 'Penjumlahan, Pengurangan, Perkalian & Pembagian Biner',
@@ -136,6 +249,7 @@ export const GAME_CATALOG = [
     id: 'builder',
     subjectId: 'informatics',
     subjectName: 'Informatika',
+    category: 'Puzzle',
     title: 'Build Your Computer',
     mechanic: 'Perakitan Pilar & Urutan IPOS',
     topic: 'Hardware, Software, Brainware & Siklus IPOS',
@@ -235,6 +349,69 @@ export const ACHIEVEMENTS = [
     xpReward: 80,
     category: 'Evaluasi',
   },
+  {
+    id: 'word_quest_master',
+    title: 'Word Quest Scholar',
+    description: 'Menyelesaikan Word Quest dan memecahkan kata ilmiah dengan akurasi ≥ 70%.',
+    xpReward: 75,
+    category: 'Puzzle',
+  },
+  {
+    id: 'block_master',
+    title: 'Block Master Architect',
+    description: 'Meraih skor ≥ 300 poin pada permainan spasial Block Puzzle.',
+    xpReward: 85,
+    category: 'Puzzle',
+  },
+  {
+    id: 'memory_ace',
+    title: 'Brain Match Ace',
+    description: 'Menyelesaikan Memory Cards dengan akurasi ≥ 75% sebelum waktu habis.',
+    xpReward: 80,
+    category: 'Memory',
+  },
+  {
+    id: 'number_rush_combo',
+    title: 'Number Rush Speedster',
+    description: 'Mencapai kombo minimal 5 jawaban beruntun pada Number Rush.',
+    xpReward: 90,
+    category: 'Arcade',
+  },
+  {
+    id: 'periodic_challenger',
+    title: 'Periodic Explorer',
+    description: 'Menyelesaikan Periodic Table Challenge dengan akurasi ≥ 80%.',
+    xpReward: 85,
+    category: 'Science',
+  },
+  {
+    id: 'circuit_engineer',
+    title: 'Circuit Builder',
+    description: 'Merakit dan menguji rangkaian logika benar pada Logic Circuit.',
+    xpReward: 85,
+    category: 'Puzzle',
+  },
+  {
+    id: 'card_strategist',
+    title: 'Science Duelist',
+    description: 'Mengalahkan lawan AI dalam pertarungan taktis Science Card Battle.',
+    xpReward: 95,
+    category: 'Strategy',
+  },
+  {
+    id: 'lab_escapee',
+    title: 'Lab Escape Master',
+    description: 'Berhasil memecahkan seluruh teka-teki ruangan pada Escape the Lab.',
+    xpReward: 120,
+    category: 'Adventure',
+  },
+  {
+    id: 'daily_challenger',
+    title: 'Daily Quest Finisher',
+    description: 'Menyelesaikan Daily Challenge Game Center untuk hari ini.',
+    xpReward: 65,
+    category: 'Game Center',
+  },
 ];
 
 export const INFORMATICS_MODULES = [
@@ -263,6 +440,7 @@ const DEFAULT_GAMIFICATION = {
   awardedQuizzes: [],
   bestGameScores: createDefaultScores(),
   recentRecords: [],
+  dailyCompletions: {},
 };
 
 function getTodayStr() {
@@ -304,6 +482,10 @@ export function loadGamification() {
       awardedLabs: Array.isArray(parsed.awardedLabs) ? parsed.awardedLabs : [],
       awardedQuizzes: Array.isArray(parsed.awardedQuizzes) ? parsed.awardedQuizzes : [],
       recentRecords: Array.isArray(parsed.recentRecords) ? parsed.recentRecords : [],
+      dailyCompletions:
+        parsed.dailyCompletions && typeof parsed.dailyCompletions === 'object'
+          ? parsed.dailyCompletions
+          : {},
     };
     return touchDailyStreak(state, false);
   } catch {
@@ -411,6 +593,67 @@ export function getGameCenterSummary(state) {
     totalBestScore,
     subjectsCovered: subjectsPlayed.size,
   };
+}
+
+export function getDailyChallengeInfo(state) {
+  const today = getTodayStr();
+  const creativePool = GAME_CATALOG.filter((g) => g.isCreative);
+  const pool = creativePool.length > 0 ? creativePool : GAME_CATALOG;
+  let hash = 0;
+  for (let i = 0; i < today.length; i++) {
+    hash = (hash * 31 + today.charCodeAt(i)) >>> 0;
+  }
+  const targetGame = pool[hash % pool.length];
+  const diffs = ['easy', 'medium', 'hard'];
+  const targetDifficulty = diffs[(hash >> 3) % 3];
+  const completion = state?.dailyCompletions?.[today] || null;
+  return {
+    date: today,
+    game: targetGame,
+    difficulty: targetDifficulty,
+    bonusXp: 60,
+    completed: Boolean(completion),
+    completion,
+  };
+}
+
+export function getCategoryProgress(state) {
+  return GAME_CATEGORIES.map((cat) => {
+    const games = GAME_CATALOG.filter((g) => g.category === cat);
+    const played = games.filter((g) => (state.bestGameScores[g.id]?.plays || 0) > 0);
+    const avgAccuracy = played.length
+      ? Math.round(played.reduce((sum, g) => sum + (state.bestGameScores[g.id]?.accuracy || 0), 0) / played.length)
+      : 0;
+    const totalScore = games.reduce((sum, g) => sum + (state.bestGameScores[g.id]?.score || 0), 0);
+    return {
+      category: cat,
+      totalGames: games.length,
+      playedGames: played.length,
+      percent: games.length ? Math.round((played.length / games.length) * 100) : 0,
+      avgAccuracy,
+      totalScore,
+    };
+  });
+}
+
+export function getLeaderboardEntries(state) {
+  return GAME_CATALOG.map((g) => {
+    const rec = state.bestGameScores[g.id] || { score: 0, accuracy: 0, plays: 0, difficulty: 'easy', bestCombo: 0 };
+    return {
+      gameId: g.id,
+      title: g.title,
+      category: g.category,
+      subjectName: g.subjectName,
+      isCreative: Boolean(g.isCreative),
+      score: rec.score || 0,
+      accuracy: rec.accuracy || 0,
+      plays: rec.plays || 0,
+      difficulty: rec.difficulty || 'easy',
+      bestCombo: rec.bestCombo || 0,
+    };
+  })
+    .filter((row) => row.plays > 0)
+    .sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
 }
 
 const listeners = new Set();
@@ -580,9 +823,24 @@ export function addGamificationEvent(event) {
         ...state.bestGameScores,
         [gameId]: updatedBest,
       },
-      recentRecords: [record, ...state.recentRecords].slice(0, 12),
+      recentRecords: [record, ...state.recentRecords].slice(0, 30),
     };
     toasts.push({ type: 'xp', title: `${record.gameTitle} (${accuracy}% akurat)`, xp: xpGained });
+
+    // Daily Challenge Check
+    const daily = getDailyChallengeInfo(state);
+    if (!daily.completed && daily.game?.id === gameId && accuracy >= 50) {
+      state = {
+        ...state,
+        xp: state.xp + daily.bonusXp,
+        dailyCompletions: {
+          ...state.dailyCompletions,
+          [daily.date]: { gameId, score, accuracy, difficulty: diff },
+        },
+      };
+      toasts.push({ type: 'xp', title: `Daily Challenge Selesai: ${daily.game.title}`, xp: daily.bonusXp });
+      state = unlockAchievementIfNeeded(state, 'daily_challenger', toasts);
+    }
 
     if (diff === 'hard' && accuracy >= 80) {
       state = unlockAchievementIfNeeded(state, 'hardmode_hero', toasts);
@@ -609,6 +867,22 @@ export function addGamificationEvent(event) {
       }
     } else if (gameId.startsWith('chem_') && (diff === 'medium' || diff === 'hard') && accuracy >= 80) {
       state = unlockAchievementIfNeeded(state, 'chemistry_alchemist', toasts);
+    } else if (gameId === 'word_quest' && accuracy >= 70) {
+      state = unlockAchievementIfNeeded(state, 'word_quest_master', toasts);
+    } else if (gameId === 'block_puzzle' && score >= 300) {
+      state = unlockAchievementIfNeeded(state, 'block_master', toasts);
+    } else if (gameId === 'memory_cards' && accuracy >= 75) {
+      state = unlockAchievementIfNeeded(state, 'memory_ace', toasts);
+    } else if (gameId === 'number_rush' && (extra.bestCombo || 0) >= 5) {
+      state = unlockAchievementIfNeeded(state, 'number_rush_combo', toasts);
+    } else if (gameId === 'periodic_challenge' && accuracy >= 80) {
+      state = unlockAchievementIfNeeded(state, 'periodic_challenger', toasts);
+    } else if (gameId === 'logic_circuit' && accuracy >= 60) {
+      state = unlockAchievementIfNeeded(state, 'circuit_engineer', toasts);
+    } else if (gameId === 'science_battle' && extra.won) {
+      state = unlockAchievementIfNeeded(state, 'card_strategist', toasts);
+    } else if (gameId === 'escape_lab' && extra.escaped) {
+      state = unlockAchievementIfNeeded(state, 'lab_escapee', toasts);
     }
   }
 

@@ -213,7 +213,7 @@ function renderSidebarBodyHtml(searchInputId) {
           >
             <span class="sidebar-item-left">
               <span class="accent-informatics" style="display:flex;flex-shrink:0;">${iconHtml('Gamepad2', 16)}</span>
-              <span class="sidebar-item-label">Game Center (15)</span>
+              <span class="sidebar-item-label">Game Center</span>
             </span>
           </button>
 

@@ -622,9 +622,12 @@ export function renderPhysicsLab(rootEl, ctx) {
       });
     });
 
+      const onThemeChange = () => syncReadoutsAndCharts();
+      window.addEventListener('digiquest:themechange', onThemeChange);
       syncReadoutsAndCharts();
 
       return () => {
+        window.removeEventListener('digiquest:themechange', onThemeChange);
         if (rafId) cancelAnimationFrame(rafId);
         isRunning = false;
         p5Cleanup();

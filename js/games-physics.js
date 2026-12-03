@@ -1193,6 +1193,24 @@ export function mountGraphDetectiveGame(hostEl, onInteract) {
     hostEl.querySelector('#phy-g3-next')?.addEventListener('click', nextCase);
   }
 
+  const onThemeChange = () => {
+    if (!chartInstance) return;
+    const dark = document.documentElement.classList.contains('dark');
+    const gridColor = dark ? '#1e293b' : '#e2e8f0';
+    const tickColor = dark ? '#94a3b8' : '#64748b';
+    chartInstance.options.scales.x.grid = { color: gridColor };
+    chartInstance.options.scales.y.grid = { color: gridColor };
+    chartInstance.options.scales.x.ticks.color = tickColor;
+    chartInstance.options.scales.y.ticks.color = tickColor;
+    chartInstance.options.scales.x.title.color = tickColor;
+    chartInstance.options.scales.y.title.color = tickColor;
+    chartInstance.update('none');
+  };
+  window.addEventListener('digiquest:themechange', onThemeChange);
+
   startGame();
-  return () => destroyChart();
+  return () => {
+    window.removeEventListener('digiquest:themechange', onThemeChange);
+    destroyChart();
+  };
 }

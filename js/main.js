@@ -37,11 +37,28 @@ const LAB_RENDERERS = {
 
 const appState = {
   route: 'home',
+  activeTopbar: 'home',
   progress: loadProgress(),
   searchQuery: '',
   onlyBookmarks: false,
   mobileMenuOpen: false,
 };
+
+function resolveTopbarKey(route, sectionId) {
+  if (route === 'game-center') return 'game-center';
+  if (route === 'home') {
+    if (
+      sectionId === 'daftar-mapel' ||
+      sectionId === 'eksperimen-unggulan' ||
+      sectionId === 'kemajuan-belajar'
+    ) {
+      return sectionId;
+    }
+    return 'home';
+  }
+  if (SUBJECT_MAP[route]) return 'daftar-mapel';
+  return 'home';
+}
 
 let activeLabCleanup = null;
 
@@ -273,7 +290,7 @@ function renderSubjectCardHtml(subject) {
               .map(
                 (exp, idx) => `
               <li class="subject-exp-item">
-                <span class="subject-exp-index" style="color:${subject.primaryHex};" aria-hidden="true">0${idx + 1}</span>
+                <span class="subject-exp-index accent-${subject.id}" aria-hidden="true">0${idx + 1}</span>
                 <span>${escapeHtml(exp)}</span>
               </li>
             `
@@ -484,7 +501,7 @@ function renderHomeView(container) {
                       <span class="accent-${id}" style="font-size:12px;font-weight:600;">${escapeHtml(sub.name)}</span>
                       <span style="color:var(--text-muted);display:flex;">${iconHtml('ArrowRight', 16)}</span>
                     </div>
-                    <h3 style="margin-top:8px;font-size:16px;font-weight:600;">${escapeHtml(sub.experiments[0])}</h3>
+                    <h3 class="featured-card-title">${escapeHtml(sub.experiments[0])}</h3>
                     <p style="margin-top:6px;font-size:12px;line-height:1.6;color:var(--text-secondary);">${escapeHtml(sub.topic)}</p>
                   </div>
                   <p style="font-size:12px;font-weight:600;color:var(--accent-blue-text);">Buka simulasi langsung</p>
@@ -524,7 +541,7 @@ function renderHomeView(container) {
 
   container.querySelector('#hero-choose-subject')?.addEventListener('click', (e) => {
     e.preventDefault();
-    document.getElementById('daftar-mapel')?.scrollIntoView({ behavior: 'smooth' });
+    navigate('home', 'daftar-mapel');
   });
 
   const homeSearch = container.querySelector('#home-subject-search');
@@ -580,15 +597,16 @@ function updateTopbarUi() {
     mobileMenuBtn.innerHTML = iconHtml(appState.mobileMenuOpen ? 'X' : 'Menu', 20);
   }
 
-  const berandaBtn = document.querySelector('[data-topbar-nav="home"]');
-  if (berandaBtn) {
-    berandaBtn.classList.toggle('is-active', appState.route === 'home');
-  }
-
-  const gameCenterBtn = document.querySelector('[data-topbar-nav="game-center"]');
-  if (gameCenterBtn) {
-    gameCenterBtn.classList.toggle('is-active', appState.route === 'game-center');
-  }
+  document.querySelectorAll('[data-topbar-key]').forEach((btn) => {
+    const key = btn.getAttribute('data-topbar-key');
+    const isActive = appState.activeTopbar === key;
+    btn.classList.toggle('is-active', isActive);
+    if (isActive) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
+  });
 }
 
 function updateSidebarUi(preserveFocusedSearch = false) {
@@ -682,6 +700,7 @@ function handleToggleTheme() {
   saveProgress(appState.progress);
   applyThemeClass(appState.progress.theme);
   updateTopbarUi();
+  window.dispatchEvent(new CustomEvent('digiquest:themechange', { detail: { theme: appState.progress.theme } }));
 }
 
 function renderActiveView() {
@@ -723,7 +742,9 @@ function renderActiveView() {
 }
 
 function navigate(nextRoute, sectionId) {
+  const prevRoute = appState.route;
   appState.route = nextRoute;
+  appState.activeTopbar = resolveTopbarKey(nextRoute, sectionId);
   appState.mobileMenuOpen = false;
   updateMobileDrawerVisibility();
 
@@ -733,12 +754,21 @@ function navigate(nextRoute, sectionId) {
 
   updateTopbarUi();
   updateSidebarUi();
-  renderActiveView();
+
+  const stayingOnHome = prevRoute === 'home' && nextRoute === 'home';
+  if (!stayingOnHome) {
+    renderActiveView();
+  }
 
   if (nextRoute === 'home' && sectionId) {
-    window.setTimeout(() => {
+    const scrollTarget = () => {
       document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
-    }, 40);
+    };
+    if (stayingOnHome) {
+      scrollTarget();
+    } else {
+      window.setTimeout(scrollTarget, 40);
+    }
   } else {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -771,11 +801,11 @@ function mountShell() {
         </div>
 
         <nav aria-label="Navigasi utama" class="topbar-nav">
-          <button type="button" class="nav-link-btn is-active" data-topbar-nav="home">Beranda</button>
-          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="daftar-mapel">Mata Pelajaran</button>
-          <button type="button" class="nav-link-btn" data-topbar-nav="game-center">Game Center</button>
-          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="eksperimen-unggulan">Eksperimen</button>
-          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="kemajuan-belajar">Kemajuan</button>
+          <button type="button" class="nav-link-btn is-active" data-topbar-nav="home" data-topbar-key="home">Beranda</button>
+          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="daftar-mapel" data-topbar-key="daftar-mapel">Mata Pelajaran</button>
+          <button type="button" class="nav-link-btn" data-topbar-nav="game-center" data-topbar-key="game-center">Game Center</button>
+          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="eksperimen-unggulan" data-topbar-key="eksperimen-unggulan">Eksperimen</button>
+          <button type="button" class="nav-link-btn" data-topbar-nav="home" data-topbar-section="kemajuan-belajar" data-topbar-key="kemajuan-belajar">Kemajuan</button>
         </nav>
 
         <div style="display:flex;align-items:center;flex-shrink:0;">

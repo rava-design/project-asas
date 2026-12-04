@@ -34,6 +34,7 @@ import {
   mountEscapeLabGame,
   mountScienceCardBattleGame,
 } from './games-creative-3.js';
+import { mountWordSearchGame } from './games-word-search.js';
 import {
   mountParabolaBuilderGame,
   mountQuadraticQuestGame,
@@ -60,6 +61,7 @@ export const GAME_MOUNT_MAP = {
   logic_circuit: mountLogicCircuitGame,
   science_battle: mountScienceCardBattleGame,
   escape_lab: mountEscapeLabGame,
+  word_search: mountWordSearchGame,
   bio_classification: mountFungiClassificationGame,
   bio_detective: mountMushroomDetectiveGame,
   bio_lifecycle: mountFungiLifeCycleGame,
@@ -243,6 +245,36 @@ function renderGameThumbnailSvg(game) {
         <text x="193" y="37" text-anchor="middle" fill="#059669" font-size="11" font-weight="800" font-family="monospace">423</text>
         <circle cx="180" cy="56" r="4" fill="var(--border-strong)"/><circle cx="193" cy="56" r="4" fill="var(--border-strong)"/><circle cx="206" cy="56" r="4" fill="var(--border-strong)"/>
         <circle cx="180" cy="70" r="4" fill="var(--border-strong)"/><circle cx="193" cy="70" r="4" fill="#059669"/><circle cx="206" cy="70" r="4" fill="var(--border-strong)"/>
+      </svg>`;
+
+    case 'word_search':
+      return `<svg viewBox="0 0 240 104" class="gc-thumb-svg" aria-hidden="true">
+        <rect width="240" height="104" fill="var(--bg-muted-input)"/>
+        <rect width="240" height="104" fill="#2563eb" fill-opacity="0.09"/>
+        <g transform="translate(18,12)">
+          <rect x="0" y="0" width="118" height="80" rx="8" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
+          <rect x="8" y="10" width="100" height="17" rx="8.5" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1.4"/>
+          <path d="M21 61 L71 39" stroke="#2563eb" stroke-width="15" stroke-linecap="round" opacity="0.22"/>
+          <text x="21" y="22" text-anchor="middle" fill="#059669" font-size="11" font-weight="800" font-family="monospace">A</text>
+          <text x="46" y="22" text-anchor="middle" fill="#059669" font-size="11" font-weight="800" font-family="monospace">T</text>
+          <text x="71" y="22" text-anchor="middle" fill="#059669" font-size="11" font-weight="800" font-family="monospace">O</text>
+          <text x="96" y="22" text-anchor="middle" fill="#059669" font-size="11" font-weight="800" font-family="monospace">M</text>
+          <text x="21" y="42" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="monospace">K</text>
+          <text x="46" y="42" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800" font-family="monospace">E</text>
+          <text x="71" y="42" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800" font-family="monospace">L</text>
+          <text x="96" y="42" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="monospace">R</text>
+          <text x="21" y="63" text-anchor="middle" fill="#2563eb" font-size="11" font-weight="800" font-family="monospace">S</text>
+          <text x="46" y="63" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="monospace">N</text>
+          <text x="71" y="63" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="monospace">I</text>
+          <text x="96" y="63" text-anchor="middle" fill="var(--text-muted)" font-size="11" font-weight="700" font-family="monospace">P</text>
+        </g>
+        <g transform="translate(146,16)">
+          <rect x="0" y="0" width="76" height="72" rx="8" fill="var(--bg-surface)" stroke="var(--border-hairline)"/>
+          <text x="10" y="18" fill="var(--accent-blue-text)" font-size="9" font-weight="800">TARGET</text>
+          <text x="10" y="34" fill="#059669" font-size="10" font-weight="800" text-decoration="line-through">ATOM</text>
+          <text x="10" y="49" fill="var(--text-primary)" font-size="10" font-weight="700">SEL</text>
+          <text x="10" y="63" fill="var(--text-muted)" font-size="8.5" font-weight="600">8 Arah Drag</text>
+        </g>
       </svg>`;
 
     case 'bio_classification':
@@ -1124,7 +1156,7 @@ export function renderGameCenterView(rootEl, ctx) {
 
     const collectionOptions = [
       { id: 'all', label: 'Semua Koleksi' },
-      { id: 'creative', label: 'Creative Mini Games (8)' },
+      { id: 'creative', label: `Creative Mini Games (${GAME_CATALOG.filter((g) => g.isCreative).length})` },
       { id: 'biology', label: 'Biologi' },
       { id: 'physics', label: 'Fisika' },
       { id: 'chemistry', label: 'Kimia' },

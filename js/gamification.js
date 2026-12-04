@@ -100,6 +100,18 @@ export const GAME_CATALOG = [
     topic: 'Kolaborasi Biologi, Fisika, Kimia & Matematika',
     description: 'Jelajahi laboratorium terkunci, periksa petunjuk ruangan, dan pecahkan kode ilmiah untuk membuka pintu menuju kebebasan.',
   },
+  {
+    id: 'word_search',
+    subjectId: 'multimapel',
+    subjectName: 'Lintas Mapel',
+    category: 'Puzzle',
+    isCreative: true,
+    thumbKey: 'word_search',
+    title: 'Word Search',
+    mechanic: 'Pencarian Kata Grid Drag & Touch',
+    topic: 'Sains Umum, Biologi, Fisika, Kimia, Matematika, Informatika & Kosakata',
+    description: 'Temukan seluruh kata ilmiah tersembunyi di dalam grid huruf secara mendatar, menurun, maupun diagonal dengan kontrol geser interaktif.',
+  },
   // BIOLOGI — FUNGI
   {
     id: 'bio_classification',

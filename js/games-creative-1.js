@@ -13,6 +13,133 @@ function shuffleArray(arr) {
 // =====================================================================
 // 1. WORD QUEST — Wordle Inspired (Multi-Kategori Pelajaran)
 // =====================================================================
+const WORD_QUEST_BAG_STORAGE_KEY = 'digiquest_word_quest_bag_v1';
+const WORD_QUEST_LENGTH_RULES = {
+  easy: [4, 5],
+  medium: [6, 6],
+  hard: [7, 8],
+};
+let inMemoryWordBagStore = {};
+
+function fisherYatesShuffle(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function loadWordQuestBagStore() {
+  try {
+    const raw = window.localStorage.getItem(WORD_QUEST_BAG_STORAGE_KEY);
+    if (!raw) return { ...inMemoryWordBagStore };
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      inMemoryWordBagStore = parsed;
+      return parsed;
+    }
+  } catch {
+    // Gunakan fallback memori jika localStorage tidak tersedia
+  }
+  return { ...inMemoryWordBagStore };
+}
+
+function saveWordQuestBagEntry(bucketKey, entry) {
+  const latest = loadWordQuestBagStore();
+  latest[bucketKey] = entry;
+  inMemoryWordBagStore = latest;
+  try {
+    window.localStorage.setItem(WORD_QUEST_BAG_STORAGE_KEY, JSON.stringify(latest));
+  } catch {
+    // Abaikan jika penyimpanan dibatasi
+  }
+}
+
+function getValidatedWordPool(cat, diff) {
+  const rawPool = WORD_QUEST_BANK[cat]?.[diff] || WORD_QUEST_BANK.Biologi.easy;
+  const [minLen, maxLen] = WORD_QUEST_LENGTH_RULES[diff] || [4, 8];
+  const seen = new Set();
+  const valid = [];
+
+  for (const item of rawPool) {
+    if (!item || typeof item.word !== 'string') continue;
+    const cleanWord = item.word.trim().toUpperCase();
+    if (!/^[A-Z]+$/.test(cleanWord)) continue;
+    if (cleanWord.length < minLen || cleanWord.length > maxLen) continue;
+    if (seen.has(cleanWord)) continue;
+    seen.add(cleanWord);
+    valid.push({
+      word: cleanWord,
+      clue: String(item.clue || '').trim(),
+      info: String(item.info || '').trim(),
+    });
+  }
+
+  return valid.length > 0 ? valid : rawPool;
+}
+
+function drawNextWordFromShuffleBag(cat, diff, sessionPrevWord = null) {
+  const validPool = getValidatedWordPool(cat, diff);
+  const wordMap = new Map(validPool.map((item) => [item.word, item]));
+  const validWords = validPool.map((item) => item.word);
+  const bucketKey = `${cat}::${diff}`;
+  const store = loadWordQuestBagStore();
+  const prevState = store[bucketKey] && typeof store[bucketKey] === 'object' ? store[bucketKey] : {};
+
+  let lastWord = typeof prevState.lastWord === 'string' && wordMap.has(prevState.lastWord) ? prevState.lastWord : null;
+  const avoidWord = sessionPrevWord || lastWord;
+
+  let usedOrder = Array.isArray(prevState.usedOrder)
+    ? prevState.usedOrder.filter((w, idx, arr) => wordMap.has(w) && arr.indexOf(w) === idx)
+    : [];
+
+  let bag = Array.isArray(prevState.bag)
+    ? prevState.bag.filter((w, idx, arr) => wordMap.has(w) && arr.indexOf(w) === idx)
+    : [];
+
+  if (bag.length === 0) {
+    const usedSet = new Set(usedOrder);
+    const neverUsed = validWords.filter((w) => !usedSet.has(w));
+    const alreadyUsed = validWords.filter((w) => usedSet.has(w));
+
+    const freshShuffled =
+      neverUsed.length > 0 && alreadyUsed.length > 0
+        ? [...fisherYatesShuffle(neverUsed), ...fisherYatesShuffle(alreadyUsed)]
+        : fisherYatesShuffle(validWords);
+
+    if (freshShuffled.length > 1 && avoidWord && freshShuffled[0] === avoidWord) {
+      const swapIdx = freshShuffled.findIndex(
+        (w, i) => i > 0 && w !== lastWord && w !== sessionPrevWord
+      );
+      const fallbackIdx = swapIdx !== -1 ? swapIdx : 1;
+      [freshShuffled[0], freshShuffled[fallbackIdx]] = [freshShuffled[fallbackIdx], freshShuffled[0]];
+    }
+    bag = freshShuffled;
+  }
+
+  let pickIdx = 0;
+  if (bag.length > 1 && (bag[0] === lastWord || bag[0] === sessionPrevWord)) {
+    const altIdx = bag.findIndex((w) => w !== lastWord && w !== sessionPrevWord);
+    if (altIdx !== -1) pickIdx = altIdx;
+    else {
+      const altLastIdx = bag.findIndex((w) => w !== lastWord);
+      if (altLastIdx !== -1) pickIdx = altLastIdx;
+    }
+  }
+
+  const chosenWord = bag[pickIdx] || validWords[0];
+  const nextBag = bag.filter((_, idx) => idx !== pickIdx);
+  const nextUsedOrder = [...usedOrder.filter((w) => w !== chosenWord), chosenWord];
+
+  saveWordQuestBagEntry(bucketKey, {
+    bag: nextBag,
+    lastWord: chosenWord,
+    usedOrder: nextUsedOrder,
+  });
+
+  return wordMap.get(chosenWord) || validPool[0];
+}
 const WORD_QUEST_BANK = {
   Biologi: {
     easy: [
@@ -285,10 +412,8 @@ export function mountWordQuestGame(hostEl, onInteract) {
       roundsPlayed = 0;
       roundsWon = 0;
     }
-    const pool = WORD_QUEST_BANK[category][difficulty] || WORD_QUEST_BANK.Biologi.easy;
-    const prevWord = targetObj?.word;
-    const candidates = pool.length > 1 ? pool.filter((item) => item.word !== prevWord) : pool;
-    targetObj = candidates[Math.floor(Math.random() * candidates.length)];
+    const prevWord = targetObj?.word || null;
+    targetObj = drawNextWordFromShuffleBag(category, difficulty, prevWord);
     maxAttempts = difficulty === 'hard' ? 5 : 6;
     guesses = [];
     currentGuess = '';
@@ -379,7 +504,7 @@ export function mountWordQuestGame(hostEl, onInteract) {
         gameTitle: 'Word Quest',
         score: totalScore,
         accuracy,
-        extra: { difficulty, bestCombo: streak },
+        extra: { difficulty, bestCombo: streak, won: true, status: 'Kata Terpecahkan' },
       });
     } else if (guesses.length >= maxAttempts) {
       status = 'lost';
@@ -392,7 +517,7 @@ export function mountWordQuestGame(hostEl, onInteract) {
         gameTitle: 'Word Quest',
         score: totalScore,
         accuracy,
-        extra: { difficulty, bestCombo: streak },
+        extra: { difficulty, bestCombo: streak, won: false, status: 'Kesempatan Habis' },
       });
     }
 

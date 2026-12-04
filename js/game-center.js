@@ -805,68 +805,162 @@ export function renderGameCenterView(rootEl, ctx) {
     `;
   }
 
+  function getCategoryAccentColor(category) {
+    const map = {
+      Puzzle: '#2563eb',
+      Arcade: '#e11d48',
+      Memory: '#059669',
+      Strategy: '#d97706',
+      Adventure: '#7c3aed',
+      Science: '#0891b2',
+    };
+    return map[category] || '#2563eb';
+  }
+
+  function formatHistoryDateTime(rec) {
+    if (rec?.playedAt) {
+      const dt = new Date(rec.playedAt);
+      if (!Number.isNaN(dt.getTime())) {
+        try {
+          const datePart = dt.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+          const timePart = dt.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+          return `${datePart} · ${timePart}`;
+        } catch {
+          // Fallback to date string
+        }
+      }
+    }
+    if (rec?.date) {
+      const parsed = new Date(`${rec.date}T00:00:00`);
+      if (!Number.isNaN(parsed.getTime())) {
+        try {
+          return parsed.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        } catch {
+          return rec.date;
+        }
+      }
+      return rec.date;
+    }
+    return 'Tanggal tidak tercatat';
+  }
+
+  function formatDifficultyLabel(diff) {
+    const val = String(diff || 'easy').toLowerCase();
+    if (val === 'hard') return 'Hard';
+    if (val === 'medium') return 'Medium';
+    return 'Easy';
+  }
+
   function renderProgressHistoryPanelHtml() {
     const g = loadGamification();
     const catStats = getCategoryProgress(g);
-    const history = g.recentRecords || [];
+    const history = Array.isArray(g.recentRecords) ? g.recentRecords : [];
+    const totalPlayedGames = catStats.reduce((sum, c) => sum + c.playedGames, 0);
 
     return `
-      <div class="lab-grid-12 animate-enter">
-        <section class="card col-span-6" style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <h2 style="font-size:16px;font-weight:700;">Progres Kategori Permainan</h2>
-            <p style="margin-top:2px;font-size:12px;color:var(--text-muted);">
-              Persentase game yang telah kamu selesaikan pada tiap genre edukatif.
-            </p>
+      <div class="gc-progress-layout animate-enter">
+        <section class="card gc-progress-panel">
+          <div class="gc-panel-head">
+            <div style="min-width:0;">
+              <h2 style="font-size:16.5px;font-weight:700;color:var(--text-primary);">Progres Kategori Permainan</h2>
+              <p style="margin-top:3px;font-size:12.5px;color:var(--text-muted);line-height:1.45;">
+                Persentase game yang telah kamu selesaikan pada tiap genre edukatif.
+              </p>
+            </div>
+            <span class="font-mono tabular-nums" style="font-size:12px;font-weight:700;color:var(--cyan-text);flex-shrink:0;">
+              ${totalPlayedGames}/${GAME_CATALOG.length} Game
+            </span>
           </div>
-          <div style="display:flex;flex-direction:column;gap:10px;">
+
+          <div class="gc-cat-list">
             ${catStats
-              .map(
-                (c) => `
-              <div class="subcard" style="padding:11px 13px;">
-                <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;margin-bottom:6px;">
-                  <strong>${escapeHtml(c.category)}</strong>
-                  <span class="font-mono tabular-nums" style="font-size:11.5px;color:var(--text-secondary);">
-                    ${c.playedGames}/${c.totalGames} Game (${c.percent}%) · Skor ${c.totalScore}
-                  </span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width:${c.percent}%;background-color:#2563eb;"></div>
-                </div>
-              </div>
-            `
-              )
+              .map((c) => {
+                const accent = getCategoryAccentColor(c.category);
+                return `
+                  <div class="subcard gc-cat-item">
+                    <div class="gc-cat-top">
+                      <strong class="gc-cat-name">${escapeHtml(c.category)}</strong>
+                      <span class="gc-cat-pct font-mono tabular-nums" style="color:${accent};">
+                        ${c.percent}%
+                      </span>
+                    </div>
+
+                    <div class="progress-track" role="progressbar" aria-valuenow="${c.percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Progres ${escapeHtml(c.category)}">
+                      <div class="progress-fill" style="width:${c.percent}%;background-color:${accent};"></div>
+                    </div>
+
+                    <div class="gc-cat-meta">
+                      <span class="tabular-nums">${c.playedGames}/${c.totalGames} game dimainkan</span>
+                      <span class="font-mono tabular-nums">
+                        ${c.playedGames > 0 ? `Skor ${c.totalScore} pts · Akurasi ${c.avgAccuracy}%` : 'Belum ada skor'}
+                      </span>
+                    </div>
+                  </div>
+                `;
+              })
               .join('')}
           </div>
         </section>
 
-        <section class="card col-span-6" style="display:flex;flex-direction:column;gap:12px;">
-          <div>
-            <h2 style="font-size:16px;font-weight:700;">Riwayat Permainan Terbaru</h2>
-            <p style="margin-top:2px;font-size:12px;color:var(--text-muted);">
-              Catatan 30 sesi permainan terakhir lengkap dengan tanggal dan skor.
-            </p>
+        <section class="card gc-progress-panel">
+          <div class="gc-panel-head">
+            <div style="min-width:0;">
+              <h2 style="font-size:16.5px;font-weight:700;color:var(--text-primary);">Riwayat Permainan Terbaru</h2>
+              <p style="margin-top:3px;font-size:12.5px;color:var(--text-muted);line-height:1.45;">
+                Catatan sesi permainan terakhir lengkap dengan skor, status, dan waktu bermain.
+              </p>
+            </div>
+            ${
+              history.length > 0
+                ? `<span class="font-mono tabular-nums" style="font-size:12px;font-weight:700;color:var(--emerald-text);flex-shrink:0;">${history.length} Sesi</span>`
+                : ''
+            }
           </div>
+
           ${
             history.length === 0
-              ? `<div class="subcard" style="padding:20px;text-align:center;">
-                  <p style="font-size:13px;color:var(--text-muted);">Belum ada riwayat permainan. Selesaikan game pertama untuk mencatat riwayat.</p>
+              ? `<div class="subcard gc-empty-state">
+                  <div class="subject-icon-box" style="width:44px;height:44px;background:var(--cyan-soft);border-color:var(--cyan-border);color:var(--cyan-text);margin:0 auto;">
+                    ${iconHtml('Gamepad2', 20)}
+                  </div>
+                  <p style="margin-top:10px;font-size:14.5px;font-weight:700;color:var(--text-primary);">Belum ada riwayat permainan</p>
+                  <p style="margin-top:4px;font-size:12.5px;color:var(--text-muted);max-width:42ch;margin-inline:auto;line-height:1.5;">
+                    Selesaikan satu sesi permainan di Arena Game untuk mencatat skor, akurasi, tanggal bermain, serta progres kategori secara otomatis.
+                  </p>
+                  <div style="margin-top:14px;">
+                    <button type="button" data-gc-goto-arena="true" class="btn btn-primary btn-sm">
+                      ${iconHtml('Play', 14)}
+                      <span>Jelajahi Arena Game</span>
+                    </button>
+                  </div>
                 </div>`
-              : `<div style="display:flex;flex-direction:column;gap:7px;max-height:460px;overflow-y:auto;">
+              : `<div class="gc-history-list">
                   ${history
-                    .map(
-                      (rec) => `
-                    <div class="subcard" style="padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
-                      <div style="min-width:0;">
-                        <p style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(rec.gameTitle)}</p>
-                        <p style="font-size:11px;color:var(--text-muted);">
-                          ${escapeHtml(rec.subjectName)} · ${escapeHtml(rec.difficulty)} · ${escapeHtml(rec.date || '')}
-                        </p>
-                      </div>
-                      <strong class="font-mono tabular-nums" style="flex-shrink:0;color:var(--emerald-text);">${rec.score} pts · ${rec.accuracy}%</strong>
-                    </div>
-                  `
-                    )
+                    .map((rec) => {
+                      const statusLabel = rec.status || (rec.accuracy >= 80 ? 'Optimal' : 'Selesai');
+                      const dateTimeLabel = formatHistoryDateTime(rec);
+                      const comboText = rec.bestCombo && rec.bestCombo > 1 ? ` · Kombo ${rec.bestCombo}×` : '';
+                      return `
+                        <article class="gc-history-item">
+                          <div class="gc-history-main">
+                            <p class="gc-history-title">${escapeHtml(rec.gameTitle || rec.gameId || 'Permainan')}</p>
+                            <p class="gc-history-meta">
+                              <span>${escapeHtml(rec.subjectName || 'DIGIQUEST')}</span>
+                              <span aria-hidden="true">·</span>
+                              <span>${escapeHtml(formatDifficultyLabel(rec.difficulty))}</span>
+                              <span aria-hidden="true">·</span>
+                              <span style="color:var(--cyan-text);font-weight:600;">${escapeHtml(statusLabel)}</span>
+                              <span aria-hidden="true">·</span>
+                              <span class="tabular-nums">${escapeHtml(dateTimeLabel)}</span>
+                            </p>
+                          </div>
+                          <div class="gc-history-stats">
+                            <strong class="gc-history-score font-mono tabular-nums">${Number(rec.score || 0)} pts</strong>
+                            <span class="gc-history-acc font-mono tabular-nums">${Number(rec.accuracy || 0)}% akurat${escapeHtml(comboText)}</span>
+                          </div>
+                        </article>
+                      `;
+                    })
                     .join('')}
                 </div>`
           }
@@ -1209,6 +1303,12 @@ export function renderGameCenterView(rootEl, ctx) {
     if (dailyHost) bindCardButtons(dailyHost);
     const gridEl = rootEl.querySelector('#gc-catalog-grid');
     if (gridEl) bindCardButtons(gridEl);
+    rootEl.querySelectorAll('[data-gc-goto-arena]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTab = 'arena';
+        renderMain();
+      });
+    });
   }
 
   renderMain();
@@ -1222,7 +1322,15 @@ export function renderGameCenterView(rootEl, ctx) {
       if (lbHost) lbHost.innerHTML = renderLeaderboardPanelHtml();
     } else if (activeTab === 'progress') {
       const prHost = rootEl.querySelector('#gc-progress-host');
-      if (prHost) prHost.innerHTML = renderProgressHistoryPanelHtml();
+      if (prHost) {
+        prHost.innerHTML = renderProgressHistoryPanelHtml();
+        prHost.querySelectorAll('[data-gc-goto-arena]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeTab = 'arena';
+            renderMain();
+          });
+        });
+      }
     } else {
       const achHost = rootEl.querySelector('#gc-achievements-host');
       if (achHost) achHost.innerHTML = renderAchievementsPanelHtml();

@@ -805,6 +805,19 @@ export function addGamificationEvent(event) {
     };
 
     const meta = GAME_CATALOG.find((g) => g.id === gameId);
+    let derivedStatus = 'Selesai';
+    if (typeof extra.status === 'string' && extra.status.trim()) {
+      derivedStatus = extra.status.trim();
+    } else if (extra.won === true) {
+      derivedStatus = 'Menang';
+    } else if (extra.won === false) {
+      derivedStatus = 'Kalah';
+    } else if (extra.escaped === true) {
+      derivedStatus = 'Berhasil Kabur';
+    } else if (accuracy >= 80) {
+      derivedStatus = 'Optimal';
+    }
+
     const record = {
       gameId,
       subjectId: meta?.subjectId || 'informatics',
@@ -814,6 +827,9 @@ export function addGamificationEvent(event) {
       score,
       accuracy,
       date: getTodayStr(),
+      playedAt: new Date().toISOString(),
+      status: derivedStatus,
+      bestCombo: typeof extra.bestCombo === 'number' ? extra.bestCombo : 0,
     };
 
     state = {
